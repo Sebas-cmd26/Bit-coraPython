@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+{% block title %}{{ iniciativa.nombre }} - Bitacora{% endblock %}
+{% block body %}
+<div class="flex min-h-screen">
+    <aside class="hidden lg:flex lg:flex-col w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-6 sticky top-0 h-screen overflow-y-auto">
+        <div class="flex items-center gap-3 mb-8">
+            <div class="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center shadow-lg shadow-primary-500/30 animate-pulseGlow">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <span class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Bitacora</span>
+        </div>
+        <nav class="flex-1">
+            <a href="/dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-300 font-medium text-sm mb-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                Dashboard
+            </a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-400 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md">{{ user.email[0]|upper }}</div>
+                <div class="flex-1 min-w-0"><p class="text-sm font-semibold text-slate-900 dark:text-white truncate">{{ user.email }}</p><p class="text-[10px] text-slate-500 uppercase tracking-wider font-medium">{% if is_admin %}Administrador{% else %}Usuario{% endif %}</p></div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="toggleTheme()" class="flex-1 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition btn-press"><span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span> Tema</button>
+                <form method="post" action="/logout" class="flex-1"><button type="submit" class="w-full px-3 py-2 text-xs font-medium text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 transition btn-press">Salir</button></form>
+            </div>
+        </div>
+    </aside>
+    <main class="flex-1 p-6 lg:p-8 overflow-y-auto">
+        <div class="max-w-6xl mx-auto space-y-8 animate-fadeIn">
+            <nav class="flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400 animate-slideInLeft">
+                <a href="/dashboard" class="hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1 group"><svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg> Volver</a>
+                <span class="text-slate-300 dark:text-slate-700">/</span>
+                <span class="text-slate-900 dark:text-white font-bold tracking-tight bg-primary-50 dark:bg-primary-900/20 px-2.5 py-0.5 rounded-md text-primary-700 dark:text-primary-300 text-xs font-mono">{{ iniciativa.codigo }}</span>
+            </nav>
+
+            <header class="relative overflow-visible rounded-3xl glass border border-slate-200/50 dark:border-slate-800/50 shadow-2xl shadow-slate-200/30 dark:shadow-black/30 animate-fadeInDown">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-primary-500/10 rounded-full blur-[100px] -mr-20 -mt-20 pointer-events-none animate-float"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/8 rounded-full blur-[80px] -ml-10 -mb-10 pointer-events-none animate-float" style="animation-delay:2s"></div>
+                <div class="relative z-10 p-8">
+                    <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-8">
+                        <div class="space-y-3 flex-grow">
+                            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">{{ iniciativa.nombre }}{% if iniciativa.etapa == "Escalamiento y mejora continua" %}<span class="inline-flex ml-3 animate-scaleIn"><svg class="w-7 h-7 text-emerald-500 drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>{% endif %}</h1>
+                            <div class="flex flex-wrap items-center gap-3">
+                                {% set ss = {"Identificación de oportunidad":"bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800","Diseño Integral":"bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800","Implementación de piloto":"bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-800","Escalamiento y mejora continua":"bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800"} %}
+                                {% set si = {"Identificación de oportunidad":"💡","Diseño Integral":"✏️","Implementación de piloto":"🚀","Escalamiento y mejora continua":"📈"} %}
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border badge-hover {{ ss.get(iniciativa.etapa,'bg-slate-100 text-slate-600 border-slate-200') }}"><span>{{ si.get(iniciativa.etapa,'📋') }}</span> {{ iniciativa.etapa }}</span>
+                                <span class="text-sm text-slate-500 flex items-center gap-1.5"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Iniciado el {{ fmt_fecha(iniciativa.created_at) }}</span>
+                            </div>
+                        </div>
+                        {% if is_admin %}
+                        <div class="flex gap-2 flex-shrink-0">
+                            {% if iniciativa.etapa != "Escalamiento y mejora continua" %}
+                            <form method="post" action="/dashboard/iniciativas/{{ iniciativa.id }}/finalizar" onsubmit="return false" onclick="showFinalizeModal(this.action)"><button type="submit" title="Finalizar" class="p-2.5 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 rounded-xl transition-all btn-press border border-transparent hover:border-emerald-200 dark:hover:border-emerald-800 hover:shadow-lg hover:shadow-emerald-500/10"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg></button></form>
+                            {% endif %}
+                            <button onclick="document.getElementById('modal-editar').classList.remove('hidden')" class="p-2.5 text-slate-400 hover:text-primary-600 bg-slate-100/50 dark:bg-slate-800/50 rounded-xl transition-all btn-press border border-transparent hover:border-primary-200 dark:hover:border-primary-700 hover:shadow-lg hover:shadow-primary-500/10"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="flex items-center gap-4 py-4 border-t border-slate-100 dark:border-slate-800/50">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.15em]">Equipo</span>
+                        <div class="flex items-center gap-1.5 overflow-visible">
+                            <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/80 rounded-full pl-1 pr-3 py-1">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-slate-700 to-slate-900 text-white flex items-center justify-center text-xs font-bold shadow-md flex-shrink-0" title="Owner">{% if owner_email %}{{ owner_email[0]|upper }}{% else %}<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>{% endif %}</div>
+                                <div class="flex flex-col"><span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider leading-none">Owner</span>{% if owner_email %}<span class="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate max-w-[120px]">{{ owner_email }}</span>{% endif %}</div>
+                            </div>
+                            {% for m in members %}
+                            <div class="relative group w-9 h-9 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white text-xs font-bold ring-2 ring-white dark:ring-slate-950 hover:z-20 hover:scale-125 transition-all duration-300 cursor-help shadow-md" title="{% if m.profiles %}{{ m.profiles.email }}{% endif %}">{% if m.profiles and m.profiles.email %}{{ m.profiles.email[0]|upper }}{% else %}?{% endif %}{% if is_admin %}<form method="post" action="/dashboard/iniciativas/{{ iniciativa.id }}/miembro/{{ m.id }}/quitar" class="absolute -top-1 -right-1"><button type="submit"  class="w-4 h-4 bg-red-500 rounded-full text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all shadow-lg hover:scale-125 text-[8px] hover:bg-red-600">&times;</button></form>{% endif %}</div>
+                            {% endfor %}
+                            {% if is_admin %}<button onclick="document.getElementById('invite-section').classList.toggle('hidden')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-slate-300 dark:border-slate-600 text-slate-400 hover:text-primary-600 hover:border-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all duration-300 flex items-center justify-center z-0 hover:scale-110 hover:shadow-lg btn-press"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg></button>{% endif %}
+                        </div>
+                    </div>
+                    {% if is_admin %}<div id="invite-section" class="hidden py-3 border-t border-slate-100 dark:border-slate-800/50 animate-slideInLeft"><form method="post" action="/dashboard/iniciativas/{{ iniciativa.id }}/miembro/invitar" class="flex items-center gap-2"><input type="email" name="email" required placeholder="email@usuario.com" class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-full px-4 py-2 text-xs focus:ring-2 focus:ring-primary-500 outline-none w-56 placeholder-slate-400 text-slate-900 dark:text-white focus-glow transition-all"><button type="submit" class="px-5 py-2 bg-gradient-to-r from-primary-600 to-indigo-600 rounded-full text-white text-xs font-bold hover:from-primary-500 hover:to-indigo-500 transition-all shadow-lg shadow-primary-500/20 btn-press">Invitar</button></form></div>{% endif %}
+                </div>
+            </header>
+            <div class="grid lg:grid-cols-12 gap-8 items-start relative z-0">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="flex items-center justify-between pl-2">
+                        <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2"><span class="w-1.5 h-6 bg-gradient-to-b from-primary-500 to-indigo-500 rounded-full"></span> Bitacora</h2>
+                        <div class="text-xs font-bold px-3 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-full text-slate-500 border border-slate-200 dark:border-slate-700">{{ registros|length }} entradas</div>
+                    </div>
+                    <div class="space-y-6 relative">
+                        <div class="absolute left-4 top-4 bottom-0 w-px bg-gradient-to-b from-primary-500/40 via-indigo-500/20 to-transparent"></div>
+                        {% if not registros %}
+                        <div class="pl-12 py-12 animate-fadeIn"><div class="flex flex-col items-center text-center p-8 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800"><div class="w-14 h-14 bg-slate-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center mb-3"><svg class="w-7 h-7 text-slate-300 dark:text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><p class="font-bold text-slate-600 dark:text-slate-400 mb-1">Sin registros aun</p><p class="text-sm text-slate-400 dark:text-slate-500">Agrega tu primer avance con el formulario de la derecha</p></div></div>
+                        {% endif %}
+                        {% for r in registros %}
+                        <div class="relative pl-12 group animate-slideInBottom" style="animation-delay:{{ loop.index0 * 80 }}ms;animation-fill-mode:both">
+                            <div class="absolute left-[11px] top-6 w-2.5 h-2.5 rounded-full bg-white dark:bg-slate-900 border-2 border-primary-500 ring-4 ring-slate-50 dark:ring-slate-950 z-10 group-hover:scale-150 transition-all duration-500 timeline-dot"></div>
+                            <div class="bg-white dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-2xl p-6 shadow-sm card-hover hover:border-primary-200 dark:hover:border-primary-800/50 transition-all duration-300">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center gap-2"><span class="text-[10px] font-mono font-bold text-primary-500 bg-primary-50 dark:bg-primary-950/30 px-2 py-0.5 rounded-md border border-primary-100 dark:border-primary-900/50">#{{ '%03d' % (registros|length - loop.index0) }}</span><span class="text-sm font-semibold text-slate-500 dark:text-slate-400">{{ fmt_fecha(r.fecha) }}</span></div>
+                                    {% if is_admin %}<div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100"><form method="post" action="/dashboard/iniciativas/{{ iniciativa.id }}/registro/{{ r.id }}/eliminar" onsubmit="return false" onclick="showDeleteRecordModal(this.action)"><button type="submit" class="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-all btn-press"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></form></div>{% endif %}
+                                </div>
+                                <p class="text-slate-700 dark:text-slate-300 text-base leading-relaxed whitespace-pre-wrap">{{ r.descripcion }}</p>
+                                {% if r.adjunto_url %}
+                                <div class="mt-4 pt-4 border-t border-slate-50 dark:border-slate-800">
+                                    {% if r.adjunto_url.endswith('.png') or r.adjunto_url.endswith('.jpg') or r.adjunto_url.endswith('.jpeg') or r.adjunto_url.endswith('.gif') or r.adjunto_url.endswith('.webp') or r.adjunto_url.endswith('.svg') or 'image' in r.adjunto_url %}
+                                    <a href="{{ r.adjunto_url }}" target="_blank" class="block group/img">
+                                        <img src="{{ r.adjunto_url }}" alt="Adjunto" class="w-full max-h-64 object-cover rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm group-hover/img:shadow-xl transition-all duration-300 group-hover/img:scale-[1.01]" loading="lazy">
+                                    </a>
+                                    {% else %}
+                                    <a href="{{ r.adjunto_url }}" target="_blank" class="inline-flex items-center gap-3 group/link btn-press">
+                                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-50 to-indigo-50 dark:from-primary-900/20 dark:to-indigo-900/20 flex items-center justify-center text-primary-600 group-hover/link:scale-110 transition-transform shadow-sm"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg></div>
+                                        <span class="text-sm font-semibold text-primary-600 underline-offset-4 group-hover/link:underline">{{ r.adjunto_nombre if r.adjunto_nombre else "Ver archivo adjunto" }}</span>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="lg:col-span-5 relative animate-slideInRight">
+                    <div class="sticky top-8 space-y-6">
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl shadow-slate-200/50 dark:shadow-black/40 border border-slate-100 dark:border-slate-800 overflow-hidden gradient-border">
+                            <div class="p-6 md:p-8 space-y-6">
+                                <div class="flex items-center gap-2.5"><div class="w-8 h-8 bg-gradient-to-br from-primary-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-primary-500/20"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></div><h3 class="text-xl font-bold text-slate-900 dark:text-white">Nuevo Registro</h3></div>
+                                <form method="post" action="/dashboard/iniciativas/{{ iniciativa.id }}/registro" enctype="multipart/form-data" class="space-y-5">
+                                    <div class="group"><label class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.15em] pl-1 mb-1.5 block group-focus-within:text-primary-500 transition-colors">Fecha del evento</label><input type="date" name="fecha" value="{{ today }}" class="w-full bg-slate-50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3.5 text-slate-900 dark:text-white font-medium focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 focus:bg-white dark:focus:bg-slate-950 transition-all outline-none focus-glow"></div>
+                                    <div class="group"><label class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.15em] pl-1 mb-1.5 block group-focus-within:text-primary-500 transition-colors">Descripción</label><textarea name="descripcion" required rows="6" placeholder="Que avances hubo hoy?" class="w-full bg-slate-50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3.5 text-base text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 focus:bg-white dark:focus:bg-slate-950 transition-all outline-none resize-none placeholder-slate-400 focus-glow"></textarea></div>
+                                    <div>
+                                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.15em] pl-1 mb-1.5 block">Adjunto (opcional)</label>
+                                        <div id="drop-zone" class="relative border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-4 text-center cursor-pointer transition-all duration-300 hover:border-primary-400 hover:bg-primary-50/30 dark:hover:bg-primary-900/10 group" onclick="document.getElementById('file-input').click()" ondragover="event.preventDefault();this.classList.add('border-primary-500','bg-primary-50/50','dark:bg-primary-900/20','scale-[1.02]')" ondragleave="this.classList.remove('border-primary-500','bg-primary-50/50','dark:bg-primary-900/20','scale-[1.02]')" ondrop="event.preventDefault();this.classList.remove('border-primary-500','bg-primary-50/50','dark:bg-primary-900/20','scale-[1.02]');handleFileDrop(event)">
+                                            <input type="file" name="adjunto_file" id="file-input" class="hidden" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" onchange="showFileName(this)">
+                                            <div id="upload-placeholder" class="space-y-2">
+                                                <div class="w-10 h-10 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center mx-auto group-hover:scale-110 group-hover:bg-primary-100 dark:group-hover:bg-primary-900/30 transition-all duration-300">
+                                                    <svg class="w-5 h-5 text-slate-400 group-hover:text-primary-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                                                </div>
+                                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Arrastra un archivo o <span class="text-primary-600 dark:text-primary-400 font-bold">haz click aqui</span></p>
+                                                <p class="text-[10px] text-slate-400">Imagenes, PDF, documentos</p>
+                                            </div>
+                                            <div id="file-preview" class="hidden flex items-center gap-3 animate-slideInLeft">
+                                                <div class="w-10 h-10 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                                                    <svg class="w-5 h-5 text-emerald-500 animate-scaleIn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                                </div>
+                                                <div class="flex-1 text-left min-w-0"><p id="file-name" class="text-sm font-semibold text-slate-700 dark:text-slate-300 truncate"></p><p id="file-size" class="text-[10px] text-slate-400"></p></div>
+                                                <button type="button" onclick="event.stopPropagation();clearFile()" class="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition btn-press"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="w-full bg-gradient-to-r from-slate-900 to-slate-800 dark:from-white dark:to-slate-100 hover:from-slate-800 hover:to-slate-700 dark:hover:from-slate-100 dark:hover:to-slate-200 text-white dark:text-slate-900 font-bold text-lg py-4 rounded-xl transition-all shadow-xl shadow-slate-900/10 dark:shadow-white/10 btn-press flex items-center justify-center gap-2 group"><svg class="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Registrar Avance</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="flex justify-center"><span class="text-[10px] text-slate-300 dark:text-slate-700 font-medium tracking-[0.2em] uppercase">Bitacora Enterprise v1.0</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<div id="modal-editar" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md modal-overlay">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-md shadow-2xl shadow-black/50 animate-zoomIn max-h-[90vh] flex flex-col">
+        <div class="flex-none flex items-center justify-between px-6 py-5 border-b border-slate-100 dark:border-slate-800 relative overflow-hidden rounded-t-3xl">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary-500/8 via-indigo-500/5 to-purple-500/8 animate-gradient pointer-events-none"></div>
+            <div class="flex items-center gap-3 relative z-10">
+                <div class="p-2.5 bg-gradient-to-br from-primary-50 to-indigo-50 dark:from-primary-500/10 dark:to-indigo-500/10 rounded-xl border border-primary-100 dark:border-primary-500/20 shadow-sm"><svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></div>
+                <div><h2 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Editar Iniciativa</h2><p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Modificar datos del proyecto</p></div>
+            </div>
+            <button onclick="document.getElementById('modal-editar').classList.add('hidden')" class="p-2 -mr-2 text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-all z-10 btn-press hover:rotate-90 duration-300"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+            <form method="post" action="/dashboard/iniciativas/{{ iniciativa.id }}/editar" class="space-y-6">
+                <div class="space-y-2 group"><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.15em] ml-1 group-focus-within:text-primary-500 transition-colors">Codigo del Proyecto</label><input type="text" name="codigo" value="{{ iniciativa.codigo }}" class="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3.5 text-slate-900 dark:text-white text-sm font-mono font-bold tracking-wide uppercase transition-all shadow-sm focus:shadow-md focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 hover:border-primary-300 dark:hover:border-primary-700 focus-glow"></div>
+                <div class="space-y-2 group"><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.15em] ml-1 group-focus-within:text-primary-500 transition-colors">Nombre de la Iniciativa</label><input type="text" name="nombre" value="{{ iniciativa.nombre }}" class="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3.5 text-slate-900 dark:text-white text-sm font-medium transition-all shadow-sm focus:shadow-md focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 hover:border-primary-300 dark:hover:border-primary-700 focus-glow"></div>
+                <div class="space-y-2"><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.15em] ml-1">Etapa</label>
+                    <input type="hidden" name="etapa" id="edit-etapa-value" value="{{ iniciativa.etapa }}">
+                    <div class="relative" id="edit-etapa-select">
+                        <button type="button" onclick="toggleEditSelect()" class="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3.5 text-left flex items-center justify-between transition-all shadow-sm hover:shadow-md hover:border-primary-400 group" id="edit-etapa-trigger">
+                            <div class="flex items-center gap-3"><span id="edit-etapa-icon" class="text-lg"></span><span id="edit-etapa-text" class="text-sm font-bold text-slate-900 dark:text-white">{{ iniciativa.etapa }}</span></div>
+                            <svg id="edit-etapa-chevron" class="w-4 h-4 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div id="edit-etapa-dropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl shadow-black/20 z-[200] animate-fadeInDown overflow-hidden">
+                            <div class="p-2 space-y-1">
+                                <button type="button" onclick="selectEtapa(this,'Identificación de oportunidad')" data-icon="💡" data-desc="Definición del problema" data-color="bg-blue-50 dark:bg-blue-900/20" data-etapa="Identificación de oportunidad" class="etapa-opt w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all duration-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:translate-x-1 group"><div class="p-2 rounded-lg bg-blue-50 dark:bg-blue-900/20 group-hover:scale-110 transition-transform"><span class="text-lg">💡</span></div><div class="flex-1"><p class="text-sm font-bold text-slate-700 dark:text-slate-300">Identificación de oportunidad</p><p class="text-[10px] text-slate-400 font-medium">Definición del problema y oportunidad</p></div><svg class="w-5 h-5 text-primary-500 ml-auto opacity-0 etapa-chk" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></button>
+                                <button type="button" onclick="selectEtapa(this,'Diseño Integral')" data-icon="✏️" data-etapa="Diseño Integral" class="etapa-opt w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all duration-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:translate-x-1 group"><div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-900/20 group-hover:scale-110 transition-transform"><span class="text-lg">✏️</span></div><div class="flex-1"><p class="text-sm font-bold text-slate-700 dark:text-slate-300">Diseño Integral</p><p class="text-[10px] text-slate-400 font-medium">Planificación y diseño de solucion</p></div><svg class="w-5 h-5 text-primary-500 ml-auto opacity-0 etapa-chk" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></button>
+                                <button type="button" onclick="selectEtapa(this,'Implementación de piloto')" data-icon="🚀" data-etapa="Implementación de piloto" class="etapa-opt w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all duration-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:translate-x-1 group"><div class="p-2 rounded-lg bg-purple-50 dark:bg-purple-900/20 group-hover:scale-110 transition-transform"><span class="text-lg">🚀</span></div><div class="flex-1"><p class="text-sm font-bold text-slate-700 dark:text-slate-300">Implementación de piloto</p><p class="text-[10px] text-slate-400 font-medium">Pruebas en entorno controlado</p></div><svg class="w-5 h-5 text-primary-500 ml-auto opacity-0 etapa-chk" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></button>
+                                <button type="button" onclick="selectEtapa(this,'Escalamiento y mejora continua')" data-icon="📈" data-etapa="Escalamiento y mejora continua" class="etapa-opt w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all duration-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:translate-x-1 group"><div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 group-hover:scale-110 transition-transform"><span class="text-lg">📈</span></div><div class="flex-1"><p class="text-sm font-bold text-slate-700 dark:text-slate-300">Escalamiento y mejora continua</p><p class="text-[10px] text-slate-400 font-medium">Expansión y optimización</p></div><svg class="w-5 h-5 text-primary-500 ml-auto opacity-0 etapa-chk" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-3 pt-4">
+                    <button type="button" onclick="document.getElementById('modal-editar').classList.add('hidden')" class="flex-1 py-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm font-bold tracking-wide btn-press">Cancelar</button>
+                    <button type="submit" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-slate-900 to-slate-800 dark:from-white dark:to-slate-100 hover:from-slate-800 hover:to-slate-700 dark:hover:from-slate-200 dark:hover:to-white text-white dark:text-slate-900 font-bold text-sm transition-all shadow-lg shadow-slate-900/20 btn-press hover:shadow-xl">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const iconMap = {"Identificación de oportunidad":"\u{1F4A1}","Diseño Integral":"\u270F\uFE0F","Implementación de piloto":"\u{1F680}","Escalamiento y mejora continua":"\u{1F4C8}"};
+function toggleEditSelect(){const d=document.getElementById('edit-etapa-dropdown'),c=document.getElementById('edit-etapa-chevron');d.classList.toggle('hidden');c.style.transform=d.classList.contains('hidden')?'':'rotate(180deg)';syncChecks()}
+function selectEtapa(btn,val){document.getElementById('edit-etapa-value').value=val;document.getElementById('edit-etapa-text').textContent=val;document.getElementById('edit-etapa-icon').textContent=btn.querySelector('.text-lg').textContent;document.getElementById('edit-etapa-dropdown').classList.add('hidden');document.getElementById('edit-etapa-chevron').style.transform='';syncChecks()}
+function syncChecks(){const cur=document.getElementById('edit-etapa-value').value;document.querySelectorAll('.etapa-opt').forEach(b=>{const chk=b.querySelector('.etapa-chk');if(b.dataset.etapa===cur){b.classList.add('bg-primary-50','dark:bg-primary-900/30');chk.classList.remove('opacity-0');chk.classList.add('opacity-100')}else{b.classList.remove('bg-primary-50','dark:bg-primary-900/30');chk.classList.add('opacity-0');chk.classList.remove('opacity-100')}})}
+document.addEventListener('mousedown',e=>{const s=document.getElementById('edit-etapa-select');if(s&&!s.contains(e.target)){document.getElementById('edit-etapa-dropdown').classList.add('hidden');document.getElementById('edit-etapa-chevron').style.transform=''}});
+document.getElementById('edit-etapa-icon').textContent=iconMap[document.getElementById('edit-etapa-value').value]||'\u{1F4CB}';
+syncChecks();
+
+// File upload
+function showFileName(input) {
+    if (input.files && input.files[0]) {
+        const f = input.files[0];
+        document.getElementById('upload-placeholder').classList.add('hidden');
+        document.getElementById('file-preview').classList.remove('hidden');
+        document.getElementById('file-name').textContent = f.name;
+        const kb = (f.size / 1024).toFixed(1);
+        document.getElementById('file-size').textContent = kb > 1024 ? (f.size/1048576).toFixed(1) + ' MB' : kb + ' KB';
+    }
+}
+function clearFile() {
+    document.getElementById('file-input').value = '';
+    document.getElementById('upload-placeholder').classList.remove('hidden');
+    document.getElementById('file-preview').classList.add('hidden');
+}
+function handleFileDrop(e) {
+    const dt = e.dataTransfer;
+    if (dt.files && dt.files[0]) {
+        document.getElementById('file-input').files = dt.files;
+        showFileName(document.getElementById('file-input'));
+    }
+}
+
+// Custom Delete Record Modal
+function showDeleteRecordModal(action) {
+    document.getElementById('del-record-form').action = action;
+    document.getElementById('modal-del-record').classList.remove('hidden');
+}
+function hideDeleteRecordModal() {
+    document.getElementById('modal-del-record').classList.add('hidden');
+}
+
+// Custom Finalize Modal
+function showFinalizeModal(action) {
+    document.getElementById('finalize-form').action = action;
+    document.getElementById('modal-finalize').classList.remove('hidden');
+}
+function hideFinalizeModal() {
+    document.getElementById('modal-finalize').classList.add('hidden');
+}
+</script>
+
+<!-- Custom Delete Record Modal -->
+<div id="modal-del-record" class="hidden fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden animate-zoomInBounce">
+        <div class="p-6 text-center">
+            <div class="w-14 h-14 bg-red-100 dark:bg-red-900/20 rounded-2xl flex items-center justify-center mx-auto mb-4 animate-scaleIn">
+                <svg class="w-7 h-7 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Eliminar Registro</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Este registro sera eliminado permanentemente. <span class="text-red-500 font-semibold">No se puede deshacer.</span></p>
+            <div class="flex gap-3">
+                <button onclick="hideDeleteRecordModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm font-medium btn-press">Cancelar</button>
+                <form id="del-record-form" method="post" class="flex-1"><button type="submit" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition shadow-lg shadow-red-500/20 btn-press flex items-center justify-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg> Eliminar</button></form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Finalize Modal -->
+<div id="modal-finalize" class="hidden fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden animate-zoomInBounce">
+        <div class="p-6 text-center">
+            <div class="w-14 h-14 bg-emerald-100 dark:bg-emerald-900/20 rounded-2xl flex items-center justify-center mx-auto mb-4 animate-scaleIn">
+                <svg class="w-7 h-7 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Finalizar Iniciativa</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">La iniciativa pasara a la etapa de <span class="font-semibold text-emerald-600">Escalamiento y mejora continua</span>.</p>
+            <div class="flex gap-3">
+                <button onclick="hideFinalizeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm font-medium btn-press">Cancelar</button>
+                <form id="finalize-form" method="post" class="flex-1"><button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition shadow-lg shadow-emerald-500/20 btn-press flex items-center justify-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Finalizar</button></form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

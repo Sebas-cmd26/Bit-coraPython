@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Iniciar Sesion - Bitacora{% endblock %}
+{% block body %}
+<div class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    <!-- Animated decorative blobs -->
+    <div class="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-primary-500/10 rounded-full blur-[120px] pointer-events-none animate-float"></div>
+    <div class="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[120px] pointer-events-none animate-float" style="animation-delay:3s"></div>
+    <div class="absolute top-[30%] left-[20%] w-[300px] h-[300px] bg-indigo-500/5 rounded-full blur-[80px] pointer-events-none animate-float" style="animation-delay:1.5s"></div>
+
+    <!-- Theme toggle -->
+    <button onclick="toggleTheme()" class="fixed top-4 right-4 z-50 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all btn-press">
+        <svg class="w-4 h-4 text-slate-600 dark:text-slate-400 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg class="w-4 h-4 text-slate-600 dark:text-slate-400 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+    </button>
+
+    <div class="w-full max-w-md animate-fadeInUp">
+        <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-3xl shadow-2xl shadow-slate-200/50 dark:shadow-black/50 overflow-hidden">
+            <!-- Header with gradient shimmer -->
+            <div class="p-8 pb-6 text-center relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-shimmer pointer-events-none"></div>
+                <div class="w-14 h-14 bg-gradient-to-br from-primary-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xl shadow-primary-500/30 animate-scaleIn">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Bitacora</h1>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mt-1 font-medium">Gestión Empresarial de Iniciativas</p>
+            </div>
+
+            <div class="px-8 pb-8">
+                <!-- Tabs -->
+                <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl mb-6">
+                    <button onclick="switchTab('login')" id="tab-login" class="flex-1 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">
+                        Iniciar Sesion
+                    </button>
+                    <button onclick="switchTab('signup')" id="tab-signup" class="flex-1 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+                        Registrarse
+                    </button>
+                </div>
+
+                {% if error %}
+                <div class="flex items-start gap-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-3 text-red-600 dark:text-red-400 text-xs mb-4 animate-slideInLeft">
+                    <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                    <span>{{ error }}</span>
+                </div>
+                {% endif %}
+
+                {% if message %}
+                <div class="flex items-center gap-2 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-xl p-3 text-emerald-600 dark:text-emerald-400 text-xs mb-4 animate-slideInLeft">
+                    <svg class="w-4 h-4 flex-shrink-0 animate-scaleIn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>{{ message }}</span>
+                </div>
+                {% endif %}
+
+                <form method="post" action="/login" class="space-y-4">
+                    <input type="hidden" name="action" value="login" id="form-action">
+                    <div class="space-y-1.5 group">
+                        <label class="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400 ml-1 group-focus-within:text-primary-500 transition-colors">Correo electronico</label>
+                        <div class="relative">
+                            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-primary-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <input type="email" name="email" required placeholder="nombre@empresa.com" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-10 pr-4 py-3.5 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 focus:bg-white dark:focus:bg-slate-900 transition-all text-sm focus-glow">
+                        </div>
+                    </div>
+                    <div class="space-y-1.5 group">
+                        <label class="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400 ml-1 group-focus-within:text-primary-500 transition-colors">Contrasena</label>
+                        <div class="relative">
+                            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-primary-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            <input type="password" name="password" required minlength="6" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-10 pr-4 py-3.5 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 focus:bg-white dark:focus:bg-slate-900 transition-all text-sm focus-glow">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-500 hover:to-indigo-500 disabled:opacity-50 text-white font-bold py-3.5 rounded-xl transition-all shadow-xl shadow-primary-500/20 flex items-center justify-center gap-2 mt-6 btn-press group">
+                        <span id="btn-text">Ingresar al sistema</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <p class="text-center text-[10px] text-slate-400 dark:text-slate-600 mt-6 tracking-[0.2em] uppercase font-medium">Bitacora Enterprise v1.0</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function switchTab(tab) {
+    const loginBtn = document.getElementById('tab-login');
+    const signupBtn = document.getElementById('tab-signup');
+    const btnText = document.getElementById('btn-text');
+    const formAction = document.getElementById('form-action');
+    if (tab === 'login') {
+        loginBtn.className = 'flex-1 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
+        signupBtn.className = 'flex-1 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200';
+        btnText.textContent = 'Ingresar al sistema';
+        formAction.value = 'login';
+    } else {
+        signupBtn.className = 'flex-1 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
+        loginBtn.className = 'flex-1 py-2.5 text-sm font-bold rounded-lg transition-all duration-300 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200';
+        btnText.textContent = 'Crear cuenta';
+        formAction.value = 'signup';
+    }
+}
+</script>
+{% endblock %}

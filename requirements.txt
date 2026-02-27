@@ -1,0 +1,8 @@
+﻿fastapi
+uvicorn[standard]
+supabase
+python-jose[cryptography]
+jinja2
+python-multipart
+python-dotenv
+httpx

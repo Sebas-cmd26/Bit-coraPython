@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Bitacora{% endblock %}
+{% block body %}
+<div class="flex min-h-screen">
+    <aside class="hidden lg:flex lg:flex-col w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-6 sticky top-0 h-screen overflow-y-auto">
+        <div class="flex items-center gap-3 mb-8">
+            <div class="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center shadow-lg shadow-primary-500/30 animate-pulseGlow">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <span class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Bitacora</span>
+        </div>
+        <nav class="flex-1">
+            <a href="/dashboard" class="sidebar-active flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-300 font-medium text-sm mb-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                Iniciativas
+            </a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-400 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md">{{ user.email[0]|upper }}</div>
+                <div class="flex-1 min-w-0"><p class="text-sm font-semibold text-slate-900 dark:text-white truncate">{{ user.email }}</p><p class="text-[10px] text-slate-500 uppercase tracking-wider font-medium">{% if is_admin %}Administrador{% else %}Usuario{% endif %}</p></div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="toggleTheme()" class="flex-1 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition btn-press"><span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span> Tema</button>
+                <form method="post" action="/logout" class="flex-1"><button type="submit" class="w-full px-3 py-2 text-xs font-medium text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 transition btn-press">Salir</button></form>
+            </div>
+        </div>
+    </aside>
+
+    <div class="lg:hidden fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2"><div class="w-7 h-7 bg-primary-600 rounded-lg flex items-center justify-center"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div><span class="font-bold text-slate-900 dark:text-white">Bitacora</span></div>
+        <div class="flex items-center gap-2"><button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800"><svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></button><form method="post" action="/logout"><button type="submit" class="p-2 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg></button></form></div>
+    </div>
+
+    <main class="flex-1 p-6 lg:p-8 pt-20 lg:pt-8 overflow-y-auto">
+        <div class="max-w-6xl mx-auto space-y-6 animate-fadeIn">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-slideInBottom">
+                <div><h1 class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Iniciativas</h1><p class="text-slate-500 dark:text-slate-400 mt-1">Visión general del portafolio de proyectos</p></div>
+                {% if is_admin %}
+                <button onclick="document.getElementById('modal-crear').classList.remove('hidden')" class="flex items-center gap-2 bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-500 hover:to-indigo-500 text-white font-semibold px-5 py-2.5 rounded-xl transition-all shadow-lg shadow-primary-500/20 btn-press group">
+                    <svg class="w-4 h-4 group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    Nueva Iniciativa
+                </button>
+                {% endif %}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {% set total = iniciativas|length %}
+                {% set finalizadas = iniciativas|selectattr("etapa", "equalto", "Escalamiento y mejora continua")|list|length %}
+                {% set activas = total - finalizadas %}
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex items-center justify-between card-hover animate-slideInBottom delay-100">
+                    <div><p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Iniciativas</p><p class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 stat-value">{{ total }}</p></div>
+                    <div class="p-3 rounded-xl bg-gradient-to-br from-primary-50 to-indigo-50 dark:from-primary-900/20 dark:to-indigo-900/20 shadow-sm"><svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex items-center justify-between card-hover animate-slideInBottom delay-200">
+                    <div><p class="text-sm font-medium text-slate-500 dark:text-slate-400">En Progreso</p><p class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 stat-value delay-200">{{ activas }}</p></div>
+                    <div class="p-3 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 shadow-sm"><svg class="w-6 h-6 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex items-center justify-between card-hover animate-slideInBottom delay-300">
+                    <div><p class="text-sm font-medium text-slate-500 dark:text-slate-400">Finalizadas</p><p class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 stat-value delay-300">{{ finalizadas }}</p></div>
+                    <div class="p-3 rounded-xl bg-gradient-to-br from-emerald-50 to-green-50 dark:from-emerald-900/20 dark:to-green-900/20 shadow-sm"><svg class="w-6 h-6 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-4 animate-slideInBottom delay-400">
+                <div class="relative flex-1 group"><svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-primary-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg><input type="text" id="search-input" placeholder="Buscar por nombre, codigo..." class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 transition-all shadow-sm focus-glow" oninput="filterTable()"></div>
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 no-scrollbar">
+                    <svg class="w-4 h-4 text-slate-400 mr-1 hidden sm:block flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+                    <button onclick="setFilter('Todas')" class="filter-btn active px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition border bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white" data-filter="Todas">Todas</button>
+                    {% for e in etapas %}<button onclick="setFilter('{{ e }}')" class="filter-btn px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 btn-press" data-filter="{{ e }}">{{ e }}</button>{% endfor %}
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm animate-slideInBottom delay-500">
+                {% if not iniciativas %}
+                <div class="flex flex-col items-center justify-center py-20 text-slate-500 dark:text-slate-400"><div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4"><svg class="w-8 h-8 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div><p class="font-bold text-lg text-slate-900 dark:text-white">No se encontraron resultados</p><p class="text-sm mt-1">{% if is_admin %}Crea una nueva iniciativa para comenzar{% else %}No hay iniciativas disponibles{% endif %}</p></div>
+                {% else %}
+                <div class="overflow-x-auto"><table class="w-full"><thead><tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider"><th class="text-left px-6 py-4">Codigo</th><th class="text-left px-6 py-4">Iniciativa</th><th class="text-left px-6 py-4">Etapa Actual</th><th class="text-left px-6 py-4">Fecha</th><th class="px-6 py-4"></th></tr></thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">{% for ini in iniciativas %}
+                    {% set ss = {"Identificación de oportunidad":"bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800","Diseño Integral":"bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800","Implementación de piloto":"bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-800","Escalamiento y mejora continua":"bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800"} %}
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition group iniciativa-row table-row-hover" data-nombre="{{ ini.nombre|lower }}" data-codigo="{{ ini.codigo|lower }}" data-etapa="{{ ini.etapa }}">
+                        <td class="px-6 py-4"><span class="font-mono text-primary-600 dark:text-primary-400 text-xs font-bold bg-primary-50 dark:bg-primary-900/30 px-2.5 py-1 rounded-md border border-primary-100 dark:border-primary-800/50">{{ ini.codigo }}</span></td>
+                        <td class="px-6 py-4"><p class="text-slate-900 dark:text-white font-semibold text-sm">{{ ini.nombre }}</p></td>
+                        <td class="px-6 py-4"><span class="text-[10px] uppercase font-bold px-2.5 py-1 rounded-full border badge-hover {{ ss.get(ini.etapa,'bg-slate-100 text-slate-600 border-slate-200') }}">{{ ini.etapa }}</span></td>
+                        <td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm">{{ fmt_fecha(ini.created_at) }}</td>
+                        <td class="px-6 py-4 text-right"><div class="flex items-center justify-end gap-2">
+                            <a href="/dashboard/iniciativas/{{ ini.id }}" class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-primary-600 dark:text-slate-400 dark:hover:text-primary-400 transition group/link btn-press">Ver<svg class="w-4 h-4 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+                            {% if is_admin %}<button onclick="promptDelete('{{ ini.id }}','{{ ini.nombre }}')" class="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition btn-press opacity-0 group-hover:opacity-100" title="Eliminar"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>{% endif %}
+                        </div></td>
+                    </tr>{% endfor %}</tbody></table></div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Modal Crear with Custom Select -->
+<div id="modal-crear" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md modal-overlay">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-md shadow-2xl shadow-black/50 flex flex-col animate-zoomIn max-h-[90vh]">
+        <div class="flex-none flex items-center justify-between px-6 py-5 border-b border-slate-100 dark:border-slate-800 relative overflow-hidden rounded-t-3xl">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary-500/8 via-indigo-500/5 to-purple-500/8 animate-gradient pointer-events-none"></div>
+            <div class="flex items-center gap-3 relative z-10">
+                <div class="p-2.5 bg-gradient-to-br from-primary-50 to-indigo-50 dark:from-primary-500/10 dark:to-indigo-500/10 rounded-xl border border-primary-100 dark:border-primary-500/20 shadow-sm"><svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div>
+                <div><h2 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Nueva Iniciativa</h2><p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Crear un nuevo proyecto</p></div>
+            </div>
+            <button onclick="document.getElementById('modal-crear').classList.add('hidden')" class="p-2 -mr-2 text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-all z-10 btn-press hover:rotate-90 duration-300"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+            <form method="post" action="/dashboard/nueva" class="space-y-6">
+                <div class="space-y-2 group"><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.15em] ml-1 group-focus-within:text-primary-500 transition-colors">Codigo del Proyecto</label><input type="text" name="codigo" required placeholder="Ej: PRJ-2024-001" class="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3.5 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 uppercase text-sm font-mono font-bold tracking-wide transition-all shadow-sm focus:shadow-md hover:border-primary-300 dark:hover:border-primary-700 focus-glow"></div>
+                <div class="space-y-2 group"><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.15em] ml-1 group-focus-within:text-primary-500 transition-colors">Nombre de la Iniciativa</label><input type="text" name="nombre" required placeholder="Desarrollo de nueva plataforma..." class="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3.5 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 text-sm font-medium transition-all shadow-sm focus:shadow-md hover:border-primary-300 dark:hover:border-primary-700 focus-glow"></div>
+                <div class="space-y-2"><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.15em] ml-1">Etapa Inicial</label>
+                    <input type="hidden" name="etapa" id="new-etapa-value" value="Identificación de oportunidad">
+                    <div class="relative" id="new-etapa-select">
+                        <button type="button" onclick="toggleNewSelect()" class="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3.5 text-left flex items-center justify-between transition-all shadow-sm hover:shadow-md hover:border-primary-400">
+                            <div class="flex items-center gap-3"><span id="new-etapa-icon" class="text-lg">💡</span><span id="new-etapa-text" class="text-sm font-bold text-slate-900 dark:text-white">Identificación de oportunidad</span></div>
+                            <svg id="new-etapa-chevron" class="w-4 h-4 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div id="new-etapa-dropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl shadow-black/20 z-[200] animate-fadeInDown overflow-hidden">
+                            <div class="p-2 space-y-1">
+                                <button type="button" onclick="selectNewEtapa('Identificación de oportunidad','💡')" data-etapa="Identificación de oportunidad" class="new-etapa-opt w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all duration-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:translate-x-1 group"><div class="p-2 rounded-lg bg-blue-50 dark:bg-blue-900/20 group-hover:scale-110 transition-transform"><span class="text-lg">💡</span></div><div class="flex-1"><p class="text-sm font-bold text-slate-700 dark:text-slate-300">Identificación de oportunidad</p><p class="text-[10px] text-slate-400">Definición del problema</p></div><svg class="w-5 h-5 text-primary-500 ml-auto opacity-0 new-etapa-chk" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></button>
+                                <button type="button" onclick="selectNewEtapa('Diseño Integral','✏️')" data-etapa="Diseño Integral" class="new-etapa-opt w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all duration-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:translate-x-1 group"><div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-900/20 group-hover:scale-110 transition-transform"><span class="text-lg">✏️</span></div><div class="flex-1"><p class="text-sm font-bold text-slate-700 dark:text-slate-300">Diseño Integral</p><p class="text-[10px] text-slate-400">Planificación y diseño</p></div><svg class="w-5 h-5 text-primary-500 ml-auto opacity-0 new-etapa-chk" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></button>
+                                <button type="button" onclick="selectNewEtapa('Implementación de piloto','🚀')" data-etapa="Implementación de piloto" class="new-etapa-opt w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all duration-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:translate-x-1 group"><div class="p-2 rounded-lg bg-purple-50 dark:bg-purple-900/20 group-hover:scale-110 transition-transform"><span class="text-lg">🚀</span></div><div class="flex-1"><p class="text-sm font-bold text-slate-700 dark:text-slate-300">Implementación de piloto</p><p class="text-[10px] text-slate-400">Pruebas en entorno controlado</p></div><svg class="w-5 h-5 text-primary-500 ml-auto opacity-0 new-etapa-chk" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></button>
+                                <button type="button" onclick="selectNewEtapa('Escalamiento y mejora continua','📈')" data-etapa="Escalamiento y mejora continua" class="new-etapa-opt w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all duration-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:translate-x-1 group"><div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 group-hover:scale-110 transition-transform"><span class="text-lg">📈</span></div><div class="flex-1"><p class="text-sm font-bold text-slate-700 dark:text-slate-300">Escalamiento y mejora continua</p><p class="text-[10px] text-slate-400">Expansión y optimización</p></div><svg class="w-5 h-5 text-primary-500 ml-auto opacity-0 new-etapa-chk" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-3 pt-4">
+                    <button type="button" onclick="document.getElementById('modal-crear').classList.add('hidden')" class="flex-1 py-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm font-bold tracking-wide btn-press">Cancelar</button>
+                    <button type="submit" class="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-slate-900 to-slate-800 dark:from-white dark:to-slate-100 hover:from-slate-800 hover:to-slate-700 dark:hover:from-slate-200 dark:hover:to-white text-white dark:text-slate-900 font-bold text-sm transition-all shadow-lg shadow-slate-900/20 btn-press hover:shadow-xl">Crear Iniciativa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="modal-eliminar" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden animate-zoomInBounce">
+        <div class="p-6 text-center">
+            <div class="w-14 h-14 bg-red-100 dark:bg-red-900/20 rounded-2xl flex items-center justify-center mx-auto mb-4 animate-scaleIn"><svg class="w-7 h-7 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Eliminar Iniciativa?</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Estas a punto de eliminar "<strong id="delete-name" class="text-slate-900 dark:text-white"></strong>". <span class="text-red-500 font-semibold">No se puede deshacer.</span></p>
+            <div class="flex gap-3"><button onclick="document.getElementById('modal-eliminar').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm font-medium btn-press">Cancelar</button><form id="delete-form" method="post" class="flex-1"><button type="submit" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition shadow-lg shadow-red-500/20 btn-press">Eliminar</button></form></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentFilter='Todas';
+function setFilter(f){currentFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>{if(b.dataset.filter===f){b.className='filter-btn active px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition border bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'}else{b.className='filter-btn px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 btn-press'}});filterTable()}
+function filterTable(){const q=document.getElementById('search-input').value.toLowerCase();document.querySelectorAll('.iniciativa-row').forEach(r=>{const n=r.dataset.nombre||'',c=r.dataset.codigo||'',e=r.dataset.etapa||'';const ms=!q||n.includes(q)||c.includes(q);const mf=currentFilter==='Todas'||e===currentFilter;r.style.display=(ms&&mf)?'':'none'})}
+function promptDelete(id,n){document.getElementById('delete-name').textContent=n;document.getElementById('delete-form').action='/dashboard/eliminar/'+id;document.getElementById('modal-eliminar').classList.remove('hidden')}
+function toggleNewSelect(){const d=document.getElementById('new-etapa-dropdown'),c=document.getElementById('new-etapa-chevron');d.classList.toggle('hidden');c.style.transform=d.classList.contains('hidden')?'':'rotate(180deg)';syncNewChecks()}
+function selectNewEtapa(val,icon){document.getElementById('new-etapa-value').value=val;document.getElementById('new-etapa-text').textContent=val;document.getElementById('new-etapa-icon').innerHTML=icon;document.getElementById('new-etapa-dropdown').classList.add('hidden');document.getElementById('new-etapa-chevron').style.transform='';syncNewChecks()}
+function syncNewChecks(){const cur=document.getElementById('new-etapa-value').value;document.querySelectorAll('.new-etapa-opt').forEach(b=>{const chk=b.querySelector('.new-etapa-chk');if(b.dataset.etapa===cur){b.classList.add('bg-primary-50','dark:bg-primary-900/30');chk.classList.remove('opacity-0');chk.classList.add('opacity-100')}else{b.classList.remove('bg-primary-50','dark:bg-primary-900/30');chk.classList.add('opacity-0');chk.classList.remove('opacity-100')}})}
+document.addEventListener('mousedown',e=>{const s1=document.getElementById('new-etapa-select');if(s1&&!s1.contains(e.target)){document.getElementById('new-etapa-dropdown').classList.add('hidden');document.getElementById('new-etapa-chevron').style.transform=''}});
+syncNewChecks();
+</script>
+{% endblock %}
